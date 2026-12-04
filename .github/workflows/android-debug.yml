@@ -1,0 +1,40 @@
+name: Kure - Android offline reader APK (debug)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK Platform 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools'
+      - name: Test mobile Markdown schema
+        run: node --test clients/android/test/*.test.mjs
+      - name: Install Capacitor
+        working-directory: clients/android
+        run: npm install --no-audit --no-fund
+      - name: Generate Android native project
+        working-directory: clients/android
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Compile debug APK
+        working-directory: clients/android/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kure-v1.5.0-rc.1-Android-Offline-Reader-DEBUG
+          path: clients/android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

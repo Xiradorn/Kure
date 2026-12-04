@@ -1,0 +1,10 @@
+{
+  "name": "Kure — Vault Mobile",
+  "short_name": "Kure",
+  "description": "Visualizzatore locale di documenti Markdown Kure",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#13151c",
+  "theme_color": "#13151c",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

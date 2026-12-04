@@ -1,0 +1,6 @@
+{
+  "appId": "lab.xiradorn.kure",
+  "appName": "Kure",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

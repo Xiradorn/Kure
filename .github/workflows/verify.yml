@@ -1,0 +1,26 @@
+name: Kure - test sorgenti Markdown Vault
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test applicazione originale e regressioni
+        run: node --test Kure/App/tests/*.test.mjs
+      - name: Test MCP Codex e schema Kure
+        run: node --test services/mcp/test/*.test.mjs
+      - name: Test backup cifrato per Drive Desktop
+        run: node --test services/drive/test/*.test.mjs
+      - name: Test interpretazione Markdown Android
+        run: node --test clients/android/test/*.test.mjs
+      - name: Controlla assenza di dati personali nel repository
+        run: node scripts/check-private-data.mjs

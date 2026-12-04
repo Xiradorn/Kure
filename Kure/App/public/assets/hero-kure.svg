@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="kure-hero-svg" viewBox="0 0 1600 440" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false" aria-hidden="true">
+ <defs>
+  <linearGradient id="kure-sky" x1="0" x2="0" y1="0" y2="1"><stop class="hero-sky-top" offset="0" stop-color="#181820"/><stop class="hero-sky-bottom" offset="1" stop-color="#2D2630"/></linearGradient>
+  <radialGradient id="kure-halo"><stop offset="0" class="hero-halo-center" stop-color="#F18C94" stop-opacity=".39"/><stop offset=".52" class="hero-halo-mid" stop-color="#F18C94" stop-opacity=".17"/><stop offset="1" class="hero-halo-edge" stop-color="#F18C94" stop-opacity="0"/></radialGradient>
+  <linearGradient id="kure-sun" x1="0" x2="0" y1="0" y2="1"><stop class="hero-sun-top" stop-color="#FBB0B4"/><stop class="hero-sun-bottom" offset="1" stop-color="#D16371"/></linearGradient>
+  <linearGradient id="kure-fog" x1="0" x2="0" y1="0" y2="1"><stop class="hero-fog-top" stop-color="#B59CA8" stop-opacity="0"/><stop class="hero-fog-bottom" offset="1" stop-color="#B59CA8" stop-opacity=".3"/></linearGradient>
+  <linearGradient id="kure-sweep" x1="0" x2="1"><stop class="hero-left-shade" stop-color="#11131C" stop-opacity=".98"/><stop class="hero-left-shade" offset=".32" stop-color="#11131C" stop-opacity=".83"/><stop class="hero-left-shade" offset=".60" stop-color="#11131C" stop-opacity=".18"/><stop offset="1" stop-color="#11131C" stop-opacity="0"/></linearGradient>
+  <g id="kure-petal-shape"><path d="M0-12C9-12 14-5 11 2C6 12-5 13-10 4C-13-4-8-12 0-12Z"/></g>
+  <g id="kure-sakura-flower"><path d="M0 0C-11-19-8-30 0-28C8-30 11-19 0 0Z"/><path d="M0 0C12-14 25-14 26-5C33 3 18 10 0 0Z"/><path d="M0 0C20 5 22 20 14 24C10 32-3 24 0 0Z"/><path d="M0 0C-7 20-22 27-27 18C-36 12-25 1 0 0Z"/><path d="M0 0C-21-10-25-23-16-26C-11-33-1-21 0 0Z"/><circle r="4" class="hero-flower-core"/></g>
+ </defs>
+ <!-- 01 · sky and dynamic light -->
+ <path class="hero-sky" fill="url(#kure-sky)" d="M0 0h1600v440H0z"/>
+ <ellipse class="hero-halo" fill="url(#kure-halo)" cx="1150" cy="160" rx="440" ry="315"/>
+ <circle class="hero-sun" fill="url(#kure-sun)" cx="1160" cy="173" r="141"/>
+ <!-- 02 · distant ridges -->
+ <path class="hero-ridge-far" fill="#34323e" d="M0 309 135 293 225 294 349 270 467 276 560 233 656 241 770 211 881 238 962 203 1042 223 1140 192 1291 245 1438 218 1600 251v189H0Z"/>
+ <path class="hero-ridge-mid" fill="#2a2d37" d="M0 345 136 327 248 332 345 312 435 320 556 270 674 285 783 252 912 292 1029 249 1181 266 1319 286 1420 269 1600 303v137H0Z"/>
+ <!-- 03 · Mount Fuji snow and rock separated -->
+ <path class="hero-fuji-rock" fill="#353644" d="m829 333 333-236 319 248 119 95H714Z"/>
+ <path class="hero-fuji-snow" fill="#f1edef" d="m998 212 164-115 161 126-35-7-38 30-32-55-31 17-25-39-30 53-25-14-34 39-19-34-26 19Z"/>
+ <path class="hero-fuji-crest" fill="#d7d2dd" d="m1117 156 45-59 51 72-27-18-24 28-16-15-14 24Z"/>
+ <path class="hero-fuji-shadow" fill="#515264" d="m1164 168 14 126 91 72-49-100-19-43-18-28Z"/>
+ <!-- 04 · fog, foreground and left text contrast -->
+ <ellipse fill="url(#kure-fog)" cx="1024" cy="343" rx="710" ry="78"/>
+ <path class="hero-ridge-front" fill="#1a1c27" d="M0 365q169-64 302-41 153-54 288-3 132-59 267-21 152-59 294-2 138-32 253-19 91 0 196 33v128H0Z"/>
+ <path class="hero-foreground" fill="#161821" d="M0 417q143-33 277-17 151-38 305-2 145-27 289 3 160-20 283-15 181-27 446 0v54H0Z"/>
+ <!-- 05 · cherry branch, blossoms, freely recolorable -->
+ <g class="hero-branch" fill="none" stroke="#74454e" stroke-width="9" stroke-linecap="round"><path d="M1650-10 1520 57 1396 88 1268 63"/><path d="m1460 74 16-68m-71 83-40 63m142-105-18 80m-225-64-25 59" stroke-width="5"/></g>
+ <g class="hero-flower" fill="#F18C94"><use href="#kure-sakura-flower" transform="translate(1523 48) scale(.92)"/><use href="#kure-sakura-flower" transform="translate(1450 77) scale(.78)"/><use href="#kure-sakura-flower" transform="translate(1385 90) scale(.98)"/><use href="#kure-sakura-flower" transform="translate(1329 69) scale(.62)"/><use href="#kure-sakura-flower" transform="translate(1501 125) scale(.57)"/><use href="#kure-sakura-flower" transform="translate(1274 64) scale(.53)"/><use href="#kure-sakura-flower" transform="translate(1463 17) scale(.52)"/></g>
+ <g class="hero-petals" fill="#F18C94"><use class="hero-petal hero-petal-a" href="#kure-petal-shape" transform="translate(1122 94) rotate(-38) scale(.65)"/><use class="hero-petal hero-petal-b" href="#kure-petal-shape" transform="translate(1050 185) rotate(28) scale(.52)"/><use class="hero-petal hero-petal-c" href="#kure-petal-shape" transform="translate(960 114) rotate(55) scale(.47)"/><use class="hero-petal hero-petal-d" href="#kure-petal-shape" transform="translate(884 235) rotate(-18) scale(.54)"/><use class="hero-petal hero-petal-e" href="#kure-petal-shape" transform="translate(1285 211) rotate(32) scale(.43)"/></g>
+ <!-- 06 · clarity gradient; text remains legible on both modes -->
+ <path class="hero-vignette" fill="url(#kure-sweep)" d="M0 0h1600v440H0z"/>
+</svg>

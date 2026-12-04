@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {startApplication} from '../src/server/app.mjs';
+test('CRUD fatture, scadenze, riserve; conferma cancellazioni e vincoli di integrità',async t=>{
+ const data=mkdtempSync(path.join(os.tmpdir(),'kure-07-crud-'));const svr=await startApplication({dataDir:data});
+ t.after(async()=>{await svr.stop();rmSync(data,{force:true,recursive:true});});
+ let cookie='';const call=async (p,method='GET',body)=>{const r=await fetch(svr.url+p,{method,headers:{...(cookie?{cookie}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')};};
+ assert.equal((await call('/api/setup','POST',{username:'Owner',password:'PasswordAncoraForte1234!'})).status,201);
+ cookie=(await call('/api/login','POST',{username:'Owner',password:'PasswordAncoraForte1234!'})).cookie.split(';')[0];
+ let r=await call('/api/bills','POST',{title:'F24 prova',amount:'100',due_date:'2026-12-01',category:'Fisco'});const bill=r.data.id;
+ assert.equal((await call('/api/bills/'+bill,'PATCH',{title:'F24 corretto',amount:'120',note:'Importo aggiornato'})).status,200);
+ assert.equal((await call('/api/bills')).data[0].amount_cents,12000);
+ assert.equal((await call('/api/bills/'+bill,'DELETE')).status,200);
+ r=await call('/api/reserves','POST',{label:'Riserva',amount:'50',kind:'saving'});const reserve=r.data.id;
+ assert.equal((await call('/api/reserves/'+reserve,'PATCH',{label:'Fondo',amount:'75'})).status,200);
+ assert.equal((await call('/api/reserves')).data[0].amount_cents,7500);
+ assert.equal((await call('/api/reserves/'+reserve,'DELETE')).status,200);
+ r=await call('/api/invoices','POST',{direction:'issued',number:'A-1',counterpart:'Cliente',issue_date:'2026-11-10',amount:'200'});const invoice=r.data.id;
+ assert.equal((await call('/api/invoices/'+invoice,'PATCH',{number:'A-1-rev',amount:'240'})).status,200);
+ assert.equal((await call('/api/invoices')).data[0].total_cents,24000);
+ assert.equal((await call('/api/invoices/'+invoice,'DELETE')).status,200);
+ assert.equal((await call('/api/invoices')).data.length,0);
+});

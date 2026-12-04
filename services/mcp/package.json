@@ -1,0 +1,16 @@
+{
+  "name": "kure-vault-private-mcp",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only local MCP server for Kure's Markdown Vault",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node src/doctor.mjs",
+    "backup": "node src/backup.mjs"
+  }
+}

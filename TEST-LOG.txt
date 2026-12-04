@@ -1,0 +1,501 @@
+TAP version 13
+# Subtest: Backup cifrato conserva Vault Markdown, senza originali XML/PDF
+ok 1 - Backup cifrato conserva Vault Markdown, senza originali XML/PDF
+  ---
+  duration_ms: 772.467615
+  type: 'test'
+  ...
+# Subtest: Centesimi senza errori floating point
+ok 2 - Centesimi senza errori floating point
+  ---
+  duration_ms: 1.67497
+  type: 'test'
+  ...
+# Subtest: Convalida date e password
+ok 3 - Convalida date e password
+  ---
+  duration_ms: 159.584101
+  type: 'test'
+  ...
+# Subtest: Lettura XML FatturaPA
+ok 4 - Lettura XML FatturaPA
+  ---
+  duration_ms: 5.775913
+  type: 'test'
+  ...
+# Subtest: XML non affidabile con DTD viene rifiutato
+ok 5 - XML non affidabile con DTD viene rifiutato
+  ---
+  duration_ms: 2.512024
+  type: 'test'
+  ...
+# Subtest: ZIP standard con XML incluso
+ok 6 - ZIP standard con XML incluso
+  ---
+  duration_ms: 4.984496
+  type: 'test'
+  ...
+# Subtest: ZIP central directory con data descriptor (formato usato da molti esportatori)
+ok 7 - ZIP central directory con data descriptor (formato usato da molti esportatori)
+  ---
+  duration_ms: 0.641946
+  type: 'test'
+  ...
+# Subtest: CRUD fatture, scadenze, riserve; conferma cancellazioni e vincoli di integrità
+ok 8 - CRUD fatture, scadenze, riserve; conferma cancellazioni e vincoli di integrità
+  ---
+  duration_ms: 409.926661
+  type: 'test'
+  ...
+# Subtest: Kure 0.7.0 CRUD conti/movimenti, filtri e desktop preferences persistenti
+ok 9 - Kure 0.7.0 CRUD conti/movimenti, filtri e desktop preferences persistenti
+  ---
+  duration_ms: 295.127276
+  type: 'test'
+  ...
+# Subtest: Kure UI ha sidebar comprimibile, filtri e comportamento X
+ok 10 - Kure UI ha sidebar comprimibile, filtri e comportamento X
+  ---
+  duration_ms: 1.962631
+  type: 'test'
+  ...
+# Subtest: Development and packaged Electron use Kure/Data sibling of App, never source parent Data
+ok 11 - Development and packaged Electron use Kure/Data sibling of App, never source parent Data
+  ---
+  duration_ms: 1.396307
+  type: 'test'
+  ...
+# Subtest: Electron main: una sola istanza, backend HTTP integrato, chiusura pulita e Vault libero
+ok 12 - Electron main: una sola istanza, backend HTTP integrato, chiusura pulita e Vault libero
+  ---
+  duration_ms: 354.555774
+  type: 'test'
+  ...
+# Subtest: Kure 1.2: sfondo personale, selettore periodo e utenti amministrati in sicurezza
+ok 13 - Kure 1.2: sfondo personale, selettore periodo e utenti amministrati in sicurezza
+  ---
+  duration_ms: 796.909042
+  type: 'test'
+  ...
+# Subtest: Kure 1.2: simulazione usa un Vault temporaneo e sessioni distinte
+ok 14 - Kure 1.2: simulazione usa un Vault temporaneo e sessioni distinte
+  ---
+  duration_ms: 393.435752
+  type: 'test'
+  ...
+# Subtest: Kure 1.2 UI: popover mesi, quick LAN, tema Nuxt-like e hero editor
+ok 15 - Kure 1.2 UI: popover mesi, quick LAN, tema Nuxt-like e hero editor
+  ---
+  duration_ms: 2.272916
+  type: 'test'
+  ...
+# Subtest: Kure 1.3: hero personalizzato: coordinate e zoom persistono nei Markdown
+ok 16 - Kure 1.3: hero personalizzato: coordinate e zoom persistono nei Markdown
+  ---
+  duration_ms: 296.888268
+  type: 'test'
+  ...
+# Subtest: Kure 1.3: importazione XML conserva solo MD, non copia l'originale, SHA anti-duplicato
+ok 17 - Kure 1.3: importazione XML conserva solo MD, non copia l'originale, SHA anti-duplicato
+  ---
+  duration_ms: 595.35297
+  type: 'test'
+  ...
+# Subtest: Kure 1.3: pulizia originali legacy richiede conferma e lascia intatte le schede MD
+ok 18 - Kure 1.3: pulizia originali legacy richiede conferma e lascia intatte le schede MD
+  ---
+  duration_ms: 139.507794
+  type: 'test'
+  ...
+# Subtest: Kure 1.3 UI: swatch coerenti, hero drag e zoom, pulsanti ordinati
+ok 19 - Kure 1.3 UI: swatch coerenti, hero drag e zoom, pulsanti ordinati
+  ---
+  duration_ms: 1.371184
+  type: 'test'
+  ...
+# Subtest: 1.3.1: two successive custom hero uploads replace bytes, rotate revisions and reset previous crop
+ok 20 - 1.3.1: two successive custom hero uploads replace bytes, rotate revisions and reset previous crop
+  ---
+  duration_ms: 249.179319
+  type: 'test'
+  ...
+# Subtest: 1.3.1: SSE origins mark own writes and allow clients to suppress their own redraws
+ok 21 - 1.3.1: SSE origins mark own writes and allow clients to suppress their own redraws
+  ---
+  duration_ms: 119.733663
+  type: 'test'
+  ...
+# Subtest: 1.3.1: UI does not full reload after hero saves and only animates page navigation
+ok 22 - 1.3.1: UI does not full reload after hero saves and only animates page navigation
+  ---
+  duration_ms: 1.739552
+  type: 'test'
+  ...
+# Subtest: Kure v0.8: export CSV/JSON, blocco dati sensibili e neutralizzazione formule
+ok 23 - Kure v0.8: export CSV/JSON, blocco dati sensibili e neutralizzazione formule
+  ---
+  duration_ms: 214.229127
+  type: 'test'
+  ...
+# Subtest: Kure v0.8: logo Zen Kaku come vettore offline, temi e pulsante sidebar in basso
+ok 24 - Kure v0.8: logo Zen Kaku come vettore offline, temi e pulsante sidebar in basso
+  ---
+  duration_ms: 1.485512
+  type: 'test'
+  ...
+# Subtest: Scadenze F24: stime, conferme, pagamento nuovo, spese esistenti e cancellazioni atomiche
+ok 25 - Scadenze F24: stime, conferme, pagamento nuovo, spese esistenti e cancellazioni atomiche
+  ---
+  duration_ms: 357.370177
+  type: 'test'
+  ...
+# (node:1596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Legacy SQLite sconosciuto rifiutato in sola lettura, senza modifiche
+ok 26 - Legacy SQLite sconosciuto rifiutato in sola lettura, senza modifiche
+  ---
+  duration_ms: 21.508221
+  type: 'test'
+  ...
+# Subtest: hero vettoriale: SVG in-line con geometrie coerenti e sicure
+ok 27 - hero vettoriale: SVG in-line con geometrie coerenti e sicure
+  ---
+  duration_ms: 1.793848
+  type: 'test'
+  ...
+# Subtest: hero responsive segue tema e colore, niente risorse esterne, riduzione del movimento
+ok 28 - hero responsive segue tema e colore, niente risorse esterne, riduzione del movimento
+  ---
+  duration_ms: 0.462178
+  type: 'test'
+  ...
+# Subtest: Flusso API completo e accesso LAN
+ok 29 - Flusso API completo e accesso LAN
+  ---
+  duration_ms: 649.889164
+  type: 'test'
+  ...
+# Subtest: Kure Vault: nessun database SQL creato o caricato nel funzionamento normale
+ok 30 - Kure Vault: nessun database SQL creato o caricato nel funzionamento normale
+  ---
+  duration_ms: 33.413007
+  type: 'test'
+  ...
+# Subtest: Native build check refuses any existing non-empty Data, before touching it
+ok 31 - Native build check refuses any existing non-empty Data, before touching it
+  ---
+  duration_ms: 40.668314
+  type: 'test'
+  ...
+# Subtest: Native-check orchestration, simulated window events and real isolated API: tray and quit
+ok 32 - Native-check orchestration, simulated window events and real isolated API: tray and quit
+  ---
+  duration_ms: 431.615127
+  type: 'test'
+  ...
+# Subtest: Audit P1: API and Vault reject changing a paid invoice direction
+ok 33 - Audit P1: API and Vault reject changing a paid invoice direction
+  ---
+  duration_ms: 189.625552
+  type: 'test'
+  ...
+# Subtest: Audit P2/P12: 10,000 movements, no truncation and no future months in selected chart
+ok 34 - Audit P2/P12: 10,000 movements, no truncation and no future months in selected chart
+  ---
+  duration_ms: 4317.211906
+  type: 'test'
+  ...
+# Subtest: Audit P5/P10: Windows CRLF+BOM and custom body survive edits
+ok 35 - Audit P5/P10: Windows CRLF+BOM and custom body survive edits
+  ---
+  duration_ms: 29.320976
+  type: 'test'
+  ...
+# Subtest: Audit P6: unpaired transfer, mismatch of dates, and invalid signs rejected
+ok 36 - Audit P6: unpaired transfer, mismatch of dates, and invalid signs rejected
+  ---
+  duration_ms: 13.738017
+  type: 'test'
+  ...
+# Subtest: Audit P3/P11: backup includes close preferences; rejects corrupt Vault before publication
+ok 37 - Audit P3/P11: backup includes close preferences; rejects corrupt Vault before publication
+  ---
+  duration_ms: 333.869603
+  type: 'test'
+  ...
+# Subtest: Audit P9: multi-body XML preview+commit imports two separate Markdown invoices and rejects duplicate
+ok 38 - Audit P9: multi-body XML preview+commit imports two separate Markdown invoices and rejects duplicate
+  ---
+  duration_ms: 131.46077
+  type: 'test'
+  ...
+# Subtest: Single writer lock across simultaneous openVault calls; reusable after close
+ok 39 - Single writer lock across simultaneous openVault calls; reusable after close
+  ---
+  duration_ms: 16.196224
+  type: 'test'
+  ...
+# Subtest: Restore rejects logically invalid authenticated legacy KUREV2 payload, leaves target untouched
+ok 40 - Restore rejects logically invalid authenticated legacy KUREV2 payload, leaves target untouched
+  ---
+  duration_ms: 425.857798
+  type: 'test'
+  ...
+# Subtest: DNS rebinding protection: non-local Host rejected
+ok 41 - DNS rebinding protection: non-local Host rejected
+  ---
+  duration_ms: 117.690121
+  type: 'test'
+  ...
+# Subtest: Distribution resources/app uses a single core with functioning MCP and Drive, no legacy launcher
+ok 42 - Distribution resources/app uses a single core with functioning MCP and Drive, no legacy launcher
+  ---
+  duration_ms: 494.801127
+  type: 'test'
+  ...
+# Subtest: Kure: Japanese dark UI con tema primario condiviso e risorse locali
+ok 43 - Kure: Japanese dark UI con tema primario condiviso e risorse locali
+  ---
+  duration_ms: 1.705187
+  type: 'test'
+  ...
+# Subtest: Dashboard Kure renderizza movimenti reali e grafici senza dati inventati
+ok 44 - Dashboard Kure renderizza movimenti reali e grafici senza dati inventati
+  ---
+  duration_ms: 35.021415
+  type: 'test'
+  ...
+# Subtest: Kure 0.6.1: swatch leggibili, CSP CSS e atmosfera sincronizzata
+ok 45 - Kure 0.6.1: swatch leggibili, CSP CSS e atmosfera sincronizzata
+  ---
+  duration_ms: 1.056055
+  type: 'test'
+  ...
+# Subtest: Kure 0.6.2: importa file singoli e cartelle annidate con anteprima e deduplicazione
+ok 46 - Kure 0.6.2: importa file singoli e cartelle annidate con anteprima e deduplicazione
+  ---
+  duration_ms: 0.476852
+  type: 'test'
+  ...
+# (node:1703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Vault unico archivio: riavvio, saldo, API CRUD e frontmatter Codex
+ok 47 - Vault unico archivio: riavvio, saldo, API CRUD e frontmatter Codex
+  ---
+  duration_ms: 420.714888
+  type: 'test'
+  ...
+# Subtest: Migrazione legacy SQLite isolata: vecchio finance.db originale resta identico
+ok 48 - Migrazione legacy SQLite isolata: vecchio finance.db originale resta identico
+  ---
+  duration_ms: 47.300432
+  type: 'test'
+  ...
+# Subtest: Conflitti Markdown: modifiche esterne rilevate e ricaricamento senza perdere la memoria valida
+ok 49 - Conflitti Markdown: modifiche esterne rilevate e ricaricamento senza perdere la memoria valida
+  ---
+  duration_ms: 37.588072
+  type: 'test'
+  ...
+# Subtest: Backup cifrato include solo Markdown, hero e credenziali; esclude originali importati
+ok 50 - Backup cifrato include solo Markdown, hero e credenziali; esclude originali importati
+  ---
+  duration_ms: 498.438134
+  type: 'test'
+  ...
+# Subtest: Giroconti e F24: integrità contabile senza engine SQL
+ok 51 - Giroconti e F24: integrità contabile senza engine SQL
+  ---
+  duration_ms: 28.834038
+  type: 'test'
+  ...
+# Subtest: Journal di recupero: replay atomico prima del caricamento MD
+ok 52 - Journal di recupero: replay atomico prima del caricamento MD
+  ---
+  duration_ms: 17.677533
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8084.034518
+TAP version 13
+# Subtest: stdio MCP drains all concurrent JSON RPC requests before exit
+ok 1 - stdio MCP drains all concurrent JSON RPC requests before exit
+  ---
+  duration_ms: 82.824254
+  type: 'test'
+  ...
+# Subtest: MCP legge schema reale Kure 1.3.1 e calcola entrate, uscite negative e saldi
+ok 2 - MCP legge schema reale Kure 1.3.1 e calcola entrate, uscite negative e saldi
+  ---
+  duration_ms: 74.519695
+  type: 'test'
+  ...
+# Subtest: Audit P4: real malformed archive is refused by both desktop and MCP calculations
+ok 3 - Audit P4: real malformed archive is refused by both desktop and MCP calculations
+  ---
+  duration_ms: 28.673051
+  type: 'test'
+  ...
+# Subtest: YAML frontmatter and body parsed
+ok 4 - YAML frontmatter and body parsed
+  ---
+  duration_ms: 3.590361
+  type: 'test'
+  ...
+# Subtest: read simple record and inventory
+ok 5 - read simple record and inventory
+  ---
+  duration_ms: 26.573562
+  type: 'test'
+  ...
+# Subtest: unsafe directories and traversal are denied
+ok 6 - unsafe directories and traversal are denied
+  ---
+  duration_ms: 0.449115
+  type: 'test'
+  ...
+# Subtest: duplicate ids trigger validation
+ok 7 - duplicate ids trigger validation
+  ---
+  duration_ms: 9.957055
+  type: 'test'
+  ...
+# Subtest: symlinked files are not followed
+ok 8 - symlinked files are not followed
+  ---
+  duration_ms: 8.637647
+  type: 'test'
+  ...
+# Subtest: income/expense monthly totals exclude transfers
+ok 9 - income/expense monthly totals exclude transfers
+  ---
+  duration_ms: 2.373458
+  type: 'test'
+  ...
+# Subtest: MCP legacy initialize and list
+ok 10 - MCP legacy initialize and list
+  ---
+  duration_ms: 0.576679
+  type: 'test'
+  ...
+# Subtest: MCP modern discovery and list
+ok 11 - MCP modern discovery and list
+  ---
+  duration_ms: 0.354845
+  type: 'test'
+  ...
+# Subtest: MCP read returns one safe record; rejects private path
+ok 12 - MCP read returns one safe record; rejects private path
+  ---
+  duration_ms: 3.022132
+  type: 'test'
+  ...
+# Subtest: MCP search only business fields
+ok 13 - MCP search only business fields
+  ---
+  duration_ms: 4.312612
+  type: 'test'
+  ...
+# Subtest: backup encrypts and restores into a new directory without overwriting
+ok 14 - backup encrypts and restores into a new directory without overwriting
+  ---
+  duration_ms: 224.249405
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4109.252595
+TAP version 13
+# Subtest: Three-way encrypted merge preserves independent edits and does not change sources
+ok 1 - Three-way encrypted merge preserves independent edits and does not change sources
+  ---
+  duration_ms: 1338.425861
+  type: 'test'
+  ...
+# Subtest: Three-way merge stops on concurrent edits and edit-delete, never overwriting target
+ok 2 - Three-way merge stops on concurrent edits and edit-delete, never overwriting target
+  ---
+  duration_ms: 857.09716
+  type: 'test'
+  ...
+# Subtest: Three-way merge preserves deletion and rejects cross-branch orphan movement
+ok 3 - Three-way merge preserves deletion and rejects cross-branch orphan movement
+  ---
+  duration_ms: 931.665609
+  type: 'test'
+  ...
+# Subtest: Encrypted Drive snapshot covers real vault and users, restores only to a new folder
+ok 4 - Encrypted Drive snapshot covers real vault and users, restores only to a new folder
+  ---
+  duration_ms: 1093.615767
+  type: 'test'
+  ...
+# Subtest: Drive snapshot refuses nesting and non-present folders
+ok 5 - Drive snapshot refuses nesting and non-present folders
+  ---
+  duration_ms: 21.311227
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3230.355677
+TAP version 13
+# Subtest: Android viewer reads real Kure schema
+ok 1 - Android viewer reads real Kure schema
+  ---
+  duration_ms: 11.605024
+  type: 'test'
+  ...
+# Subtest: Android viewer balance is opening + signed movements and no double-counted transfers
+ok 2 - Android viewer balance is opening + signed movements and no double-counted transfers
+  ---
+  duration_ms: 0.619914
+  type: 'test'
+  ...
+# Subtest: Markdown strings and null are decoded
+ok 3 - Markdown strings and null are decoded
+  ---
+  duration_ms: 0.225774
+  type: 'test'
+  ...
+# Subtest: Audit P7/P8: identical imports deduplicated; conflicting IDs refused; archived accounts flagged
+ok 4 - Audit P7/P8: identical imports deduplicated; conflicting IDs refused; archived accounts flagged
+  ---
+  duration_ms: 0.664409
+  type: 'test'
+  ...
+# Subtest: Mobile shared core is byte-identical to desktop shared core
+ok 5 - Mobile shared core is byte-identical to desktop shared core
+  ---
+  duration_ms: 1.227393
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.929949
+OK: nessun dato finanziario reale nel progetto.

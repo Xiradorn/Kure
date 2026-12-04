@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import https from 'node:https';
+import net from 'node:net';
+import {startApplication} from '../src/server/app.mjs';
+const xml=`<FatturaElettronica><FatturaElettronicaHeader><CedentePrestatore><Anagrafica><Denominazione>Studio Esempio</Denominazione></Anagrafica></CedentePrestatore><CessionarioCommittente><Anagrafica><Denominazione>Cliente</Denominazione></Anagrafica></CessionarioCommittente></FatturaElettronicaHeader><FatturaElettronicaBody><DatiGeneraliDocumento><Data>2026-11-10</Data><Numero>2026-1</Numero><ImportoTotaleDocumento>1500.00</ImportoTotaleDocumento></DatiGeneraliDocumento></FatturaElettronicaBody></FatturaElettronica>`;
+function getFreePort(){return new Promise(resolve=>{const s=net.createServer();s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});}
+
+test('Flusso API completo e accesso LAN',async t=>{
+ const tmp=mkdtempSync(path.join(os.tmpdir(),'pfm-test-'));
+ const service=await startApplication({dataDir:tmp});
+ let cookie='';
+ t.after(async()=>{await service.stop();rmSync(tmp,{recursive:true,force:true});});
+ const call=async(p,method='GET',body,cookieOverride=cookie)=>{
+  const r=await fetch(service.url+p,{method,headers:{...(body!==undefined?{'Content-Type':'application/json'}:{}),...(cookieOverride?{'Cookie':cookieOverride}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+  const result=await r.json();return {status:r.status,data:result,cookie:r.headers.get('set-cookie')};
+ };
+ let x=await call('/api/bootstrap');assert.equal(x.data.configured,false);
+ x=await call('/api/setup','POST',{username:'proprietario',password:'Stanza9PasswordFortissima!'});assert.equal(x.status,201);
+ x=await call('/api/login','POST',{username:'proprietario',password:'Stanza9PasswordFortissima!'});assert.equal(x.status,200);
+ cookie=x.cookie.split(';')[0];
+ x=await call('/api/appearance');assert.equal(x.status,200);assert.equal(x.data.primary,'#F18C94');
+ x=await call('/api/appearance','POST',{primary:'#9CC4F1'});assert.equal(x.status,200);
+ assert.equal((await call('/api/appearance')).data.primary,'#9CC4F1');
+ x=await call('/api/appearance','POST',{primary:'red'});assert.equal(x.status,400);
+ x=await call('/api/accounts','POST',{name:'Banca',opening:'3000,00',type:'bank'});assert.equal(x.status,201);const first=x.data.id;
+ x=await call('/api/accounts','POST',{name:'Contanti',opening:'100',type:'cash'});const second=x.data.id;
+ x=await call('/api/transactions','POST',{account_id:first,occurred_on:'2026-11-10',kind:'income',amount:'1500',category:'Compenso',description:'Fattura cliente',tax_relevant:true});assert.equal(x.status,201);const tx=x.data.id;
+ x=await call('/api/transfers','POST',{from:first,to:second,amount:'300',occurred_on:'2026-11-10'});assert.equal(x.status,201);
+ x=await call('/api/accounts');assert.equal(x.data.find(a=>a.id===first).balance_cents,420000);
+ assert.equal(x.data.find(a=>a.id===second).balance_cents,40000);
+ x=await call('/api/dashboard?period=2026-11');assert.equal(x.data.total_cents,460000);assert.equal(x.data.income_cents,150000);
+ x=await call('/api/fiscal?year=2026');assert.equal(x.data.revenue_cents,150000);
+ x=await call('/api/bills','POST',{title:'F24 novembre',amount:'900',due_date:'2026-11-30',category:'Tasse'});assert.equal(x.status,201);const bill=x.data.id;
+ x=await call('/api/bills/'+bill,'PATCH',{paid:true});assert.equal(x.status,200);
+ x=await call('/api/import/preview','POST',{filename:'fattura.xml',base64:Buffer.from(xml).toString('base64')});assert.equal(x.status,200);
+ assert.equal(x.data.items[0].number,'2026-1');
+ const item=x.data.items[0];
+ x=await call('/api/import/commit','POST',{filename:'fattura.xml',base64:Buffer.from(xml).toString('base64'),items:[{...item,index:0,amount:item.amount,direction:'issued'}]});
+ assert.equal(x.data.results[0].ok,true,JSON.stringify(x.data));
+ x=await call('/api/invoices');assert.equal(x.data.length,1);
+ x=await call('/api/import/preview','POST',{filename:'fattura.xml',base64:Buffer.from(xml).toString('base64')});assert.equal(x.data.items[0].duplicate,true);
+ x=await call('/api/users','POST',{username:'lettore',password:'LettorePassword#999',role:'viewer'});assert.equal(x.status,201);
+ const viewer=await call('/api/login','POST',{username:'lettore',password:'LettorePassword#999'});const viewerCookie=viewer.cookie.split(';')[0];
+ x=await call('/api/appearance','POST',{primary:'#F18C94'},viewerCookie);assert.equal(x.status,403);
+ assert.equal((await call('/api/appearance','GET',undefined,viewerCookie)).data.primary,'#9CC4F1');
+ x=await call('/api/transactions','POST',{account_id:first,occurred_on:'2026-11-10',kind:'income',amount:'100',description:'Non consentito'},viewerCookie);
+ assert.equal(x.status,403);assert.equal((await call('/api/dashboard','GET',undefined,viewerCookie)).status,200);
+ x=await call('/api/transactions/'+tx,'DELETE');assert.equal(x.status,200);
+ x=await call('/api/dashboard');assert.equal(x.data.total_cents,310000);
+ const lanPort=await getFreePort();const ips=(await call('/api/lan')).data.ips;assert.ok(ips.length);const host=ips[0];x=await call('/api/lan/start','POST',{port:lanPort,host});assert.equal(x.status,200,JSON.stringify(x.data));
+ const httpsBody=await new Promise((resolve,reject)=>{
+  https.get(`https://${host}:${lanPort}/api/bootstrap`,{rejectUnauthorized:false},res=>{let s='';res.on('data',b=>s+=b);res.on('end',()=>resolve({status:res.statusCode,data:JSON.parse(s)}));}).on('error',reject);
+ });
+ assert.equal(httpsBody.status,200);assert.equal(httpsBody.data.lan_active,true);
+ x=await call('/api/lan/stop','POST',{});assert.equal(x.status,200);
+});

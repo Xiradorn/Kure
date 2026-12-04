@@ -1,0 +1,20 @@
+# Financial data MUST remain private, outside source control.
+**/Data/**
+!**/Data/README.txt
+!**/Data/README-VAULT.txt
+!**/Data/.keep
+**/finance.db
+**/security/users.json
+**/*.kurebak
+**/*.kurebk
+**/node_modules/
+**/dist/
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/electron-profile/
+*.log
+.DS_Store
+*.tmp
+
+/release/
